@@ -57,8 +57,8 @@ shape_morpher:
 今回は200イテレーションの最適化としました（目標トルク0.5Nmへの二乗和最小化の単目的最適化）。  
 下図は200イテレーションの形状の進化過程です（各イテレーションの最良形状をアニメーション化）。フラックスバリア境界が自由変形しつつ、特に2層目（大きい方）のフラックスバリアが特徴的な広がりを見せています。  
 また、わずかではありますがロータ外周に凹みが生じていることが分かります。  
-![Dmodel勾配最適化履歴](/img/Dmodel_SynRM_gradient_best_individuals.gif)
+![Dmodel境界形状最適化履歴](/img/Dmodel_SynRM_shape_morphing_best_individuals.gif)
 
-200イテレーション最適化完了後のGUIを以下に示します。  
+200イテレーション最適化完了後のGUIを以下に示します。最適化が概ね収束している様子が分かります。  
 
-![Dmodel勾配最適化履歴](/img/Dmodel_SynRM_gradient_check.png)
+![Dmodel境界形状最適化履歴](/img/Dmodel_SynRM_shape_morphing_check.png)
