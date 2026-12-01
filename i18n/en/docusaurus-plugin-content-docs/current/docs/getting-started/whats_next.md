@@ -9,7 +9,7 @@ sidebar_position: 4
 - To learn more about optimization configuration (`optimization.yaml`)
 → [User Guide > Optimization Configuration](../guides/optimization_config.md)
 
-- To learn more about machine configuration (`machine.yaml`) for shape optimization
+- To learn more about machine configuration (`machine.yaml`) for structural optimization
 → [User Guide > Machine Configuration](../guides/machine_config.md)
 
 - To learn more about study management and output
@@ -27,5 +27,5 @@ sidebar_position: 4
 - To learn how to use AI agents
 → [Advanced Topics > AI-Assisted Configuration](../advanced/ai_usage.md)
 
-- To see shape optimization examples
+- To see structural optimization examples
 → [Showcase](../../showcase/intro.md)

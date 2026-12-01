@@ -34,7 +34,7 @@ from emsopt_engine.individual import (
 `Individual` represents one candidate solution and stores its design-variable vector in `solution`.
 The evaluator writes objective values, constraint values, and other metrics to `Individual.metrics`.
 
-During shape optimization, function values configured in `optimization_problem.yaml` are stored in `metrics` and `label_values`.
+During structural optimization, function values configured in `optimization_problem.yaml` are stored in `metrics` and `label_values`.
 
 ### Constraint violations
 
@@ -107,7 +107,7 @@ class Individual:
 | `working_dir` | `str \| None` | `None` | pyemsol working directory assigned to the individual |
 | `outcome_filepath` | `str \| None` | `None` | Path to the shape file for this individual |
 | `metrics` | `OptimizationProblemMetrics` | `OptimizationProblemMetrics()` | Stores evaluation values, constraint values, and other metrics |
-| `label_values` | `dict[str, float]` | `{}` | Stores evaluation-function names and results during shape optimization |
+| `label_values` | `dict[str, float]` | `{}` | Stores evaluation-function names and results during structural optimization |
 | `record_info` | `EvaluationRecord` | `EvaluationRecord()` | Stores evaluation success/failure status and failure reason |
 
 #### Related data

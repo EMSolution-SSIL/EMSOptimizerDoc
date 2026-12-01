@@ -147,6 +147,23 @@ Explicitly specifies the mesh to inspect. If omitted, the design-target mesh nam
 The EMSOptAnalyzer package is required to run this command.
 :::
 
+### create_shape_template
+#### Usage
+```sh
+python emsopt.py create_shape_template {元GEOパス} --recipe {レシピYAMLパス} --output-dir {出力ディレクトリ} [--validate-with-gmsh] [--overwrite]
+```
+#### Description
+Creates a shape optimization template, control-point definition YAML, and conversion report JSON from a recipe YAML. The source GEO is not changed.  
+The generated template and definition are referenced by `shape_source_geometry` in `machine.yaml` and `shape_morpher.kwargs.definition_file` in `optimization.yaml`. See the [Shape Optimization Handbook](../advanced/shape_morphing.md) for the procedure.  
+#### --recipe \{recipe_yaml_path\}
+YAML file defining final Curve/Surface IDs, control points, and material boundaries to morph.  
+#### --output-dir \{output_directory\}
+Existing directory for generated artifacts. Output names are derived from the source GEO filename.  
+#### --validate-with-gmsh
+Meshes a zero-displacement candidate GEO in Gmsh to validate it. `GMSH_EXE_PATH` must point to the Gmsh executable.  
+#### --overwrite
+Replaces generated artifacts of the same names. If the recipe specifies displacements and the output directory contains `optimization.yaml`, it also replaces existing `optimizer.kwargs.bounds`. The settings in `optimization.yaml` are preserved, but its comments and formatting are not.  
+
 ## Execution
 ### run
 #### Usage
@@ -284,6 +301,26 @@ Root path of the project folders. If omitted, the `projects` folder in the curre
 Study name to reference. If omitted, a `defaults` study is created and referenced from the configuration files directly under the project.
 #### --run-id \{run_id\}
 Run ID to reference. If omitted, the latest run is used.
+
+### export_candidate
+#### Usage
+```sh
+python emsopt.py export_candidate {プロジェクト名} --study-name {スタディ名} --run-id {ランID} (--candidate-id {候補ID} | --selection best_feasible) --output-dir {新規出力ディレクトリ} [--project-root {プロジェクトルート}]
+```
+#### Description
+Exports a saved candidate from the specified study and run to a directory for post-processing. It does not reevaluate the candidate or fill in artifacts from another run. `candidate_manifest.json` (schema version `2.0`) records the candidate selection, design variables and evaluation values, meshes, original and evaluated inputs for analysis cases, the eMotorSolution project, and SHA-256 hashes for each artifact. If the destination already exists, the command fails without overwriting it.
+#### --study-name \{study_name\}
+Target study name. Required.
+#### --run-id \{run_id\}
+Target run ID (for example, `run_0001`). Required.
+#### --candidate-id \{candidate_id\}
+Explicit ID of a saved candidate. Cannot be combined with `--selection`. Use this option for multi-objective candidates.
+#### --selection best_feasible
+Selects the best saved feasible candidate from a single-objective run. Cannot be combined with `--candidate-id`.
+#### --output-dir \{new_output_directory\}
+New export directory. Required; an existing directory cannot be specified.
+#### --project-root \{project_root\}
+Root path of the project folders. If omitted, the `projects` folder in the current directory is used.
 
 ### export_data
 #### Usage

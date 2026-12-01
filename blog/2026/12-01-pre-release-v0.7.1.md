@@ -21,7 +21,7 @@ v0.7.1のリリース準備に伴い，ドキュメントを更新しました�
 - eMachineSimとの連携強化：熱解析
     - 電気機器周辺解析用ツールeMachineSimを使用した熱解析に対応しました。
 - 境界形状最適化機能の追加
-    - 主要な使い方は[境界形状最適化ハンドブック](/docs/next/docs/advanced/shape_morphing.md)をご覧ください。
+    - 主要な使い方は[境界形状最適化ハンドブック](/docs/next/docs/advanced/shape_morphing)をご覧ください。
 
 ### 主要な更新・追加
 - [コマンド](/docs/next/docs/guides/commands)の追加

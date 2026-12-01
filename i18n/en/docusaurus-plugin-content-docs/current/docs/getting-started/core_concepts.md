@@ -8,7 +8,7 @@ This page introduces the core concepts used in EMSOptimizer.
 ## Overview
 The following figure shows how the EMSOptimizer functions (hereafter, core objects) work together. The sequence ①→②→...→⑧ represents one iteration; optimization proceeds by repeating this sequence.  
 :::info
-Steps ②–⑦ are executed only for shape optimization (that is, when `evaluator` is `pyemsol_shape_evaluator`).  
+Steps ②–⑦ are executed only for structural optimization (that is, when `evaluator` is `pyemsol_shape_evaluator`).  
 The processing for steps ②–⑦ is included in the `emsopt_analyzer` package.
 :::
 ![Concepts Overview](/img/concepts_overview.drawio.png)
@@ -37,17 +37,17 @@ Some EMSOptimizer-provided implementation examples are listed below.
 - [`sphere`](../guides/Evaluator/sphere.md): Single-objective Sphere benchmark function \[11\].
 - [`rastrigin`](../guides/Evaluator/rastrigin.md): Single-objective Rastrigin benchmark function \[11\].
 - [`zdt1`](../guides/Evaluator/zdt1.md): Multi-objective ZDT1 benchmark function \[9\].
-- [`pyemsol_shape_evaluator`](../guides/Evaluator/pyemsol_shape_evaluator.md): **Evaluation implementation for shape optimization**. It analyzes shapes defined by `ls_function` and `ems_shape_builder` with the pyemsol electromagnetic simulator and calculates objectives and constraints defined in `optimization_problem.yaml` (for `optimizer_problem.yaml`, see [Optimization-problem settings](./opt_problem.md)).  
+- [`pyemsol_shape_evaluator`](../guides/Evaluator/pyemsol_shape_evaluator.md): **Evaluation implementation for structural optimization**. It analyzes shapes defined by `ls_function` and `ems_shape_builder` with the pyemsol electromagnetic simulator and calculates objectives and constraints defined in `optimization_problem.yaml` (for `optimizer_problem.yaml`, see [Optimization-problem settings](./opt_problem.md)).  
 :::info
 `pyemsol_shape_evaluator` is defined in the `emsopt_analyzer` package and has no implementation in the `examples` folder.  
-The `emsopt_analyzer` package must be installed to run shape optimization with `pyemsol_shape_evaluator`.
+The `emsopt_analyzer` package must be installed to run structural optimization with `pyemsol_shape_evaluator`.
 :::
-The `sphere`, `rastrigin`, and `zdt1` functions are optimization benchmarks that can be used to check `optimizer` performance before running shape optimization.
+The `sphere`, `rastrigin`, and `zdt1` functions are optimization benchmarks that can be used to check `optimizer` performance before running structural optimization.
 
-:::tip[Shape optimization in EMSOptimizer]
-EMSOptimizer has no explicit “shape optimization mode.”  
+:::tip[Structural optimization in EMSOptimizer]
+EMSOptimizer has no explicit “structural optimization mode.”  
 Simply setting `evaluator` to `pyemsol_shape_evaluator` causes the relevant shape calculations to be performed internally.  
-Therefore, shape optimization can be run in exactly the same way as benchmark-function optimization, although shape optimization requires `machine.yaml` and `optimization_problem.yaml` settings.
+Therefore, structural optimization can be run in exactly the same way as benchmark-function optimization, although structural optimization requires `machine.yaml` and `optimization_problem.yaml` settings.
 :::
 
 ### Level Set Function
@@ -65,14 +65,14 @@ Some EMSOptimizer-provided implementation examples are listed below.
 - [`ngnet_multi_material`](../guides/LevelSetFunction/ngnet_multi_material.md): Multi-material NGnet function \[3\].
 
 ### AnalysisConditioner
-This object dynamically configures analysis conditions (such as the current phase angle and magnetization direction) for shape optimization. It is used when `evaluator` is set to `pyemsol_shape_evaluator` and changes analysis-condition parameters based on the corresponding variables in the candidate-solution vector.  
+This object dynamically configures analysis conditions (such as the current phase angle and magnetization direction) for structural optimization. It is used when `evaluator` is set to `pyemsol_shape_evaluator` and changes analysis-condition parameters based on the corresponding variables in the candidate-solution vector.  
 Thus, configuring this object makes it possible to include analysis conditions in the optimization.
 
 Some EMSOptimizer-provided implementation examples are listed below.
 - [`phase_conditioner`](../guides/AnalysisConditioner/phase_conditioner.md): Changes the current phase angle.
 
 ### eMotorSolution Shape Builder
-This object defines shapes for dimensional optimization. It can be used when `evaluator` is `pyemsol_shape_evaluator` and eMotorSolution integration is enabled; it sets motor component dimensions based on the corresponding variables in the candidate-solution vector.
+This object defines shapes for sizing optimization. It can be used when `evaluator` is `pyemsol_shape_evaluator` and eMotorSolution integration is enabled; it sets motor component dimensions based on the corresponding variables in the candidate-solution vector.
 :::info
 For eMotorSolution integration, see [Advanced Topics > eMotorSolution integration](../advanced/link_ems.md).
 :::
@@ -80,17 +80,26 @@ For eMotorSolution integration, see [Advanced Topics > eMotorSolution integratio
 Some EMSOptimizer-provided implementation examples are listed below.
 - [`HoleMagnet55`](../guides/EMSShapeBuilder/holemagnet55.md): eMotorSolution HoleMagnet Type 55 permanent-magnet definition, used in the `IPM8P48S_pto` project.
 
-:::tip[Simultaneous optimization of analysis conditions, shape, and topology]
-In EMSOptimizer, `analysis_conditioner`, `ls_function`, and `ems_shape_builder` can all be configured independently and simultaneously. In particular, configuring `ems_shape_builder` together with `ls_function` enables simultaneous shape and topology optimization \[10\].  
+### Shape Morpher
+This object defines shapes for shape optimization (boundary shape optimization). It is available when `evaluator` is `pyemsol_shape_evaluator` and applies displacements to predefined boundary control points based on the corresponding variables in the candidate-solution vector. Shape optimization of a motor requires eMotorSolution integration. See [User Guide > Optimization Configuration](../guides/optimization_config.md) and [Advanced Topics > Shape Optimization Handbook](../advanced/shape_morphing.md).  
+
+Some EMSOptimizer-provided implementation examples are listed below.
+- [`control_point_boundary`](../guides/ShapeMorpher/control_point_boundary.md): A general-purpose 2D shape optimization class.
+
+:::tip[Simultaneous optimization]
+In EMSOptimizer, `analysis_conditioner`, `ls_function`, and `ems_shape_builder` can all be configured independently and simultaneously. In particular, configuring `ems_shape_builder` together with `ls_function` enables simultaneous sizing and topology optimization \[10\].  
+`shape_morpher` can also be configured with `analysis_conditioner` and `ls_function`. As of v0.7.1, it can be combined with `ems_shape_builder` only when the latter does not change dimensions (for example, it changes only winding parameters). See [User Guide > Optimization Configuration](../guides/optimization_config.md) and [Advanced Topics > Shape Optimization Handbook](../advanced/shape_morphing.md).  
+
 More specifically, the candidate-solution vector is interpreted as follows.
 ```math
-\boldsymbol{x} = [\boldsymbol{p}^\text{T}, \boldsymbol{d}^\text{T}, \boldsymbol{w}^\text{T}]^\text{T}
+\boldsymbol{x} = [\boldsymbol{p}^\text{T}, \boldsymbol{d}^\text{T}, \boldsymbol{l}^\text{T}, \boldsymbol{w}^\text{T}]^\text{T}
 ```
 $\boldsymbol{x}$: candidate-solution vector  
 $\boldsymbol{p}$: analysis-condition information vector passed to `analysis_conditioner`  
 $\boldsymbol{d}$: shape-information vector passed to `ems_shape_builder`  
+$\boldsymbol{l}$: displacement vector passed to `shape_morpher`
 $\boldsymbol{w}$: level-set-function parameter vector passed to `ls_function`  
-Among $\boldsymbol{p}$, $\boldsymbol{d}$, and $\boldsymbol{w}$, the vector corresponding to an unconfigured object is treated as a zero vector.
+Among $\boldsymbol{p}$, $\boldsymbol{d}$, $\boldsymbol{l}$, and $\boldsymbol{w}$, the vector corresponding to an unconfigured object is treated as a zero vector.
 :::
 
 :::tip[Optimization control]

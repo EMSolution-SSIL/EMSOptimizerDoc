@@ -6,7 +6,7 @@ sidebar_position: 7
 
 ## Overview
 
-This page introduces the evaluation functions that can be configured in `optimization_problem.yaml` for shape optimization.
+This page introduces the evaluation functions that can be configured in `optimization_problem.yaml` for structural optimization.
 These functions read the pyemsol analysis-result working directory and calculate values used as objectives, constraints, and other metrics.
 
 ## Usage
@@ -42,7 +42,7 @@ kwargs:
 All evaluation functions receive the pyemsol analysis-result working directory, `working_dir`, as an argument.
 
 :::info
-`working_dir` is passed automatically inside EMSOptimizer when shape optimization runs.
+`working_dir` is passed automatically inside EMSOptimizer when structural optimization runs.
 Therefore, it does not need to be listed in kwargs in `optimization_problem.yaml`; if listed, it is ignored.
 :::
 

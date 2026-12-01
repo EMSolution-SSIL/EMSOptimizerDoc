@@ -108,7 +108,7 @@ bad_mesh_threshold: 0.02
 
 ## optimization.yaml (`IPM8P48S_moo` project)
 Next, examine `optimization.yaml`, which configures the optimization.  
-Because this is a multi-objective shape optimization, the multi-objective `decomposition_ensemble` algorithm is selected. See the [corresponding documentation page](../../docs/guides/Optimizer/decomposition_ensemble.md) for details.
+Because this is a multi-objective structural optimization, the multi-objective `decomposition_ensemble` algorithm is selected. See the [corresponding documentation page](../../docs/guides/Optimizer/decomposition_ensemble.md) for details.
 ```yaml
 evaluator:
   name: pyemsol_shape_evaluator

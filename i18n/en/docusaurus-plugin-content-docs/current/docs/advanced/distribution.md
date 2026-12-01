@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Distributed Processing Across Compute Nodes
 ## Overview
-For shape optimization, EMSOptimizer supports distributed processing across multiple compute nodes in addition to parallel shape evaluation.  
+For structural optimization, EMSOptimizer supports distributed processing across multiple compute nodes in addition to parallel shape evaluation.  
 Distributed processing uses the client/scheduler/worker coordination provided by the Dask Distributed package\[18\]. To enable it, set `optimization.yaml` > `enable_dask_distribution` to `True`.
 :::info
 The following two requirements must be met.
@@ -14,10 +14,10 @@ The following two requirements must be met.
 
 ## Compute-node configuration
 ![Dask distributed compute-node configuration](/img/dask_distributed.png)
-- In EMSOptimizer, the compute node that runs shape optimization with the `run` command becomes the client node.
+- In EMSOptimizer, the compute node that runs structural optimization with the `run` command becomes the client node.
 - Scheduler and worker nodes are configured separately. The worker nodes connect to the scheduler node.
 - When distributed processing is enabled:
-    - When the client node runs shape optimization, shape-evaluation tasks are passed to the scheduler node.
+    - When the client node runs structural optimization, shape-evaluation tasks are passed to the scheduler node.
     - The scheduler divides the tasks and distributes them to the worker nodes.
     - Each worker further divides the tasks with multiprocessing and processes them in parallel.
         - Therefore, the total parallelism is `（workerノードの数）×（各workerノード内での並列処理数）`.
@@ -66,4 +66,4 @@ dask worker tcp://{schedulerノードのIPアドレス}:{ポート番号} --nwor
 - `resource_dir: {共有フォルダへのパス}`
     - Intermediate optimization files are collected in `resource_dir`, so specify for `resource_dir` a shared folder accessible from all client, scheduler, and worker nodes.
 4. Run the optimization from the client node with the `run` command.
-    - During shape optimization, shape-evaluation tasks are automatically distributed among the worker nodes.
+    - During structural optimization, shape-evaluation tasks are automatically distributed among the worker nodes.

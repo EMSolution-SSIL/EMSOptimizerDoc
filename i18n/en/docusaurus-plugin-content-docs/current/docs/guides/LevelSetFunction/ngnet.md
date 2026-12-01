@@ -28,7 +28,7 @@ The original paper defines locations where $y(\boldsymbol{w}, \boldsymbol{x})$ i
 - `design_region: list[list[float, float], list[float, float]]` ... Region used to construct the NGnet (the design region). For `Cartesian`, specify a rectangular region $[[x_1, x_2], [y_1, y_2]]$; for `Polar`, specify a sector region $[[r_1, r_2], [\theta_1, \theta_2]]$.
 :::tip[Gaussian basis-function arrangement]
 By default, the Gaussian basis functions that make up the NGnet are automatically arranged to fill `design_region`, as shown below.  
-Each circle in the figure represents the placement of a Gaussian basis function, and its radius represents the standard deviation. The figure is output as `gaussian.png` directly under the EMSOptimizer folder when shape optimization is run.  
+Each circle in the figure represents the placement of a Gaussian basis function, and its radius represents the standard deviation. The figure is output as `gaussian.png` directly under the EMSOptimizer folder when structural optimization is run.  
 ![Gaussian basis-function arrangement](/img/gaussian_arrangement.png)
 :::
 - `distance_factor: float` ... Determines the spacing between Gaussian basis functions. Values below 1 place the functions so that they overlap more. The default is `0.8`.

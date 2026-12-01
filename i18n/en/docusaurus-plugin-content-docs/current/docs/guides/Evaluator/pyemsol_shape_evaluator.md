@@ -3,7 +3,7 @@ sidebar_position: 5
 ---
 
 # pyemsol_shape_evaluator
-Evaluation implementation for shape optimization using pyemsol.
+Evaluation implementation for structural optimization using pyemsol.
 
 ## Overview
 Shape evaluation is performed under the following conditions. If `ls_function`, `ems_shape_builder`, or `analysis_conditioner` is not configured, the corresponding processing is skipped.

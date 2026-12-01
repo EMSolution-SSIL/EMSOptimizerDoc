@@ -106,7 +106,7 @@ bad_mesh_threshold: 0.05
 
 ## optimization.yaml (`Dmodel` project)
 Next, examine `optimization.yaml`, which configures the optimization.  
-For this single-objective shape optimization, `evaluator` is fixed to `pyemsol_shape_evaluator`, and the single-objective optimization algorithm `cmaes` is configured with a fixed random seed.  
+For this single-objective structural optimization, `evaluator` is fixed to `pyemsol_shape_evaluator`, and the single-objective optimization algorithm `cmaes` is configured with a fixed random seed.  
 ```yaml
 evaluator:
   name: pyemsol_shape_evaluator

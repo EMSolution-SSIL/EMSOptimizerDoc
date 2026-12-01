@@ -128,7 +128,7 @@ Among the core objects, **`optimizer` is somewhat special**:
 - When defining a custom `optimizer`, users **must inherit one of these base classes in addition to the interface**.
 - The keyword arguments `dim` and `num_obj` are automatically passed to the factory function. Therefore, **an `optimizer` factory function must accept `dim` and `num_obj`**.
 :::info
-This automatic argument configuration dynamically sets `dim` and `num_obj` during shape optimization. EMSOptimizer calculates and sets these arguments internally so that they remain consistent with other core objects and settings such as `optimization_problem.yaml`.
+This automatic argument configuration dynamically sets `dim` and `num_obj` during structural optimization. EMSOptimizer calculates and sets these arguments internally so that they remain consistent with other core objects and settings such as `optimization_problem.yaml`.
 :::
 
 #### Example
@@ -178,8 +178,8 @@ def build_cmaes(
 - The factory function accepts `dim: int` and `num_obj: int` as keyword arguments. `num_obj` is not used by the `CMAES` class because it is unnecessary for its processing, but it must exist as a keyword argument to satisfy the `optimizer` factory contract.  
 Multi-objective optimizer implementations can use `num_obj` as the number of objectives for various operations.
 
-## Defining custom shape-optimization evaluation functions
-Evaluation functions for shape optimization that can be configured in `optimization_problem.yaml` are implemented in `core/opt_problem_functions.py`. These functions are also registered in a system similar to that used for core objects, so users can create and register their own evaluation functions.
+## Defining custom structural-optimization evaluation functions
+Evaluation functions for structural optimization that can be configured in `optimization_problem.yaml` are implemented in `core/opt_problem_functions.py`. These functions are also registered in a system similar to that used for core objects, so users can create and register their own evaluation functions.
 
 The following is an implementation example for `average_torque` (the average-torque evaluation function).
 ```py

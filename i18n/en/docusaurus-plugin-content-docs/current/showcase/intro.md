@@ -5,7 +5,7 @@ sidebar_position: 1
 # Introduction
 This section presents examples of optimization using EMSOptimizer.
 :::info
-Running the shape optimization examples (Dmodel, IPM8P48S, and 3D_problems) requires the related packages.  
+Running the structural optimization examples (Dmodel, IPM8P48S, and 3D_problems) requires the related packages.  
 For details, see the [Installation Guide](../docs/intro.md).
 :::
 :::warning

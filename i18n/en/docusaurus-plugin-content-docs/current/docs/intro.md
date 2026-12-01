@@ -10,11 +10,11 @@ sidebar_position: 1
 - EMSOptEngine
     - The Python package used to run EMSOptFree. This package must be installed to run EMSOptFree. It can be downloaded from Releases on the [GitHub page](https://github.com/EMSolution-SSIL/EMSOptFree).
 - EMSOptAnalyzer
-    - The Python package for shape definition and analysis in shape optimization. Install it in addition to the two packages above when performing shape optimization.
+    - The Python package for shape definition and analysis in structural optimization. Install it in addition to the two packages above when performing structural optimization.
 - pylevelset_reinit
     - The Python package used to reinitialize level set functions. It is provided as part of EMSOptAnalyzer.
 
-In addition, **the following related packages are required to use the shape optimization functionality of EMSOptimizer\***.
+In addition, **the following related packages are required to use the structural optimization functionality of EMSOptimizer\***.
 - pyemsol
     - The Python package for the EMSolution electromagnetic-field simulator engine. It is required to run EMSOptAnalyzer.
 :::info
@@ -26,7 +26,7 @@ The dedicated pyemsol package is required to run EMSOptAnalyzer. It is provided 
     - The Python API for eMotorSolution (SSIL's motor simulation tool). Install it to integrate eMotorSolution with EMSOptimizer. See [Advanced Topics > Integration with eMotorSolution](./advanced/link_ems.md) for details.
 - CodeMeter license key**
 
-*Some functionality excluding shape optimization (such as testing optimization algorithms with benchmark functions) is available even without the related packages for shape optimization.
+*Some functionality excluding structural optimization (such as testing optimization algorithms with benchmark functions) is available even without the related packages for structural optimization.
 
 **Some EMSOptimizer and related packages are license-protected by CodeMeter and require license activation.**
 

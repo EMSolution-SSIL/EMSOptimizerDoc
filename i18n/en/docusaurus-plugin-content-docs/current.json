@@ -80,7 +80,7 @@
     "description": "The label for category 'Dmodel' in sidebar 'showcase'"
   },
   "sidebar.showcase.category.Dmodel.link.generated-index.description": {
-    "message": "This section presents shape optimization examples for the Dmodel benchmark motor model [1].",
+    "message": "This section presents structural optimization examples for the Dmodel benchmark motor model [1].",
     "description": "The generated-index page description for category 'Dmodel' in sidebar 'showcase'"
   },
   "sidebar.showcase.category.IPM8P48S": {
@@ -88,7 +88,7 @@
     "description": "The label for category 'IPM8P48S' in sidebar 'showcase'"
   },
   "sidebar.showcase.category.IPM8P48S.link.generated-index.description": {
-    "message": "This section presents shape optimization examples for the IPM8P48S virtual motor model [16].",
+    "message": "This section presents structural optimization examples for the IPM8P48S virtual motor model [16].",
     "description": "The generated-index page description for category 'IPM8P48S' in sidebar 'showcase'"
   },
   "sidebar.showcase.category.3D_problems": {
@@ -98,5 +98,13 @@
   "sidebar.showcase.category.3D_problems.link.generated-index.description": {
     "message": "This section presents optimization examples for three-dimensional structures.",
     "description": "The generated-index page description for category '3D_problems' in sidebar 'showcase'"
+  },
+  "sidebar.docs.category.ShapeMorpher": {
+    "message": "ShapeMorpher",
+    "description": "The label for category 'ShapeMorpher' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.ShapeMorpher.link.generated-index.description": {
+    "message": "This section introduces ShapeMorpher implementation examples from core/shape_morpher in EMSOptimizer.",
+    "description": "The generated-index page description for category 'ShapeMorpher' in sidebar 'docs'"
   }
 }

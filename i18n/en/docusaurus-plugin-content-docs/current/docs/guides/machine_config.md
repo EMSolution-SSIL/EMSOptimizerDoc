@@ -11,6 +11,7 @@ Options without a default value are required.
 ```yaml
 # Basic Settings
 analysis_dimension: str ("2D" | "3D") = "2D"
+shape_source_geometry: str | null = null
 design_target: str ("pre_geom" | "rotor") = "rotor"
 coordinate: str ("Cartesian" | "Polar") = "Cartesian"
 has_sym_region: bool = False
@@ -65,7 +66,8 @@ As of v0.7.0, 3D calculations have the following limitations.
 - When `level_set_function` is used, `use_implicit_domain_meshing` must be `True`.  
 - `pyemsol_density` cannot be set for `level_set_function`.
 :::
-- `design_target: str ("pre_geom" | "rotor")` ... Target of shape optimization.
+- `shape_source_geometry: str | null` ... Path to the geometry file used as the source by `shape_morpher`. Omit when `shape_morpher` is not used.
+- `design_target: str ("pre_geom" | "rotor")` ... Target of structural optimization.
 :::info
 The EMSolution electromagnetic-field simulator (pyemsol) uses two separate input mesh files, so this configuration specifies which one to optimize.   
 - `pre_geom`: Model mesh without motion
@@ -75,8 +77,8 @@ For example, in a synchronous motor, the stator corresponds to `pre_geom` and th
 :::
 - `coordinate: str ("Cartesian" | "Polar")` ... Coordinate system used for the calculation.
 :::info
-Specify `Cartesian` for shape optimization using a Cartesian `coordinate` system.  
-For example, specify `Polar` for synchronous-motor shape optimization when the model is defined using polar coordinates (radius and angle).
+Specify `Cartesian` for structural optimization using a Cartesian `coordinate` system.  
+For example, specify `Polar` for synchronous-motor structural optimization when the model is defined using polar coordinates (radius and angle).
 :::
 - `has_sym_region: bool` ... Whether a mirror-symmetric region exists. The design-region shape is mirrored into the mirror-symmetric region.
 :::info

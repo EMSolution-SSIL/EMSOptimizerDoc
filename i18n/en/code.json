@@ -371,7 +371,7 @@
     "message": "A mathematical optimization tool specialized for electrical equipment"
   },
   "homepage.features.shapeOptimization.title": {
-    "message": "Support for a wide range of shape optimization methods"
+    "message": "Support for a wide range of structural optimization methods"
   },
   "homepage.features.shapeOptimization.description": {
     "message": "EMSOptimizer includes topology optimization methods and is particularly effective in the conceptual design of electrical equipment. Through integration with the motor design and simulation tool eMotorSolution, it supports motor parameter optimization and even simultaneous parameter and topology optimization. It supports both single- and multi-objective optimization and offers flexible handling of constraints that are important in practical applications."
@@ -386,7 +386,7 @@
     "message": "Harnessing the power of EMSolution"
   },
   "homepage.features.emsolution.description": {
-    "message": "Shape optimization requires sophisticated and efficient shape analysis. EMSOptimizer is powered by EMSolution, a powerful and efficient simulation engine. EMSolution provides Python bindings through pyemsol and works with EMSOptimizer's optimization algorithms to efficiently optimize electrical equipment."
+    "message": "Structural optimization requires sophisticated and efficient shape analysis. EMSOptimizer is powered by EMSolution, a powerful and efficient simulation engine. EMSolution provides Python bindings through pyemsol and works with EMSOptimizer's optimization algorithms to efficiently optimize electrical equipment."
   },
   "homepage.translationNotice.assistance": {
     "message": "This English documentation was translated with AI assistance."

@@ -119,7 +119,7 @@ bad_mesh_threshold: 0.001
 
 ## optimization.yaml (`MagneticShield3D` project)
 Next, examine `optimization.yaml`, which configures the optimization.  
-Because this is a single-objective shape optimization, `cmaes` is specified as the `optimizer`.  
+Because this is a single-objective structural optimization, `cmaes` is specified as the `optimizer`.  
 The `level_set_function` is set to `ngnet`, which places Gaussian basis functions over `[[0, 0.140], [0, 0.140], [0, 0.140]]`, which contains the design region.
 ```yaml
 # optimization dependencies

@@ -15,7 +15,7 @@ Because the rotor-surface structure is known to contribute particularly to torqu
 ![IPM8P48S PTO overview](/img/IPM8P48S_pto_ex.png)
 
 ## machine.yaml (`IPM8P48S_pto` project)
-The basic `machine.yaml` settings are the same as those in the `IPM8P48S_moo` project, but `ems_project_filepath` is added to link with eMotorSolution for shape optimization.  
+The basic `machine.yaml` settings are the same as those in the `IPM8P48S_moo` project, but `ems_project_filepath` is added to link with eMotorSolution for structural optimization.  
 The `IPM8P48S_pto` project already includes the eMotorSolution project JSON file, so specify its path.  
 ```yaml
 # ems functionality link
@@ -49,7 +49,7 @@ ems_shape_builder:
   name: HoleMagnet55
 ```
 
-Because this is a single-objective shape optimization, `cmaes` is used as the optimization method.  
+Because this is a single-objective structural optimization, `cmaes` is used as the optimization method.  
 The `bounds` values are the lower and upper bounds for the `HoleMagnet55` shape parameters, set with reference to the original IPM8P48S model.
 ```yaml
 evaluator:

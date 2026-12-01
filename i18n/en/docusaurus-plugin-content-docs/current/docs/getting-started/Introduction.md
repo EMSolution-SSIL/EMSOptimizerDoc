@@ -15,8 +15,8 @@ This runs single-objective optimization of a benchmark function.
 See the [Showcase](../../showcase/base_optimization/soo_base.md) for an example result from this optimization.
 :::
 
-## Try shape optimization
-To try the shape optimization sample, run the following command in the root of the `EMSOptFree` folder.
+## Try structural optimization
+To try the structural optimization sample, run the following command in the root of the `EMSOptFree` folder.
 ```sh
 python emsopt.py run Dmodel
 ```
@@ -25,7 +25,7 @@ This runs single-objective topology optimization of the permanent magnet synchro
 See the [Showcase](../../showcase/Dmodel/basic.md) for an example result from this optimization.
 :::
 :::info
-Running shape optimization requires the related packages.  
+Running structural optimization requires the related packages.  
 For details, see the [Installation Guide](../intro.md).
 :::
 
@@ -34,16 +34,16 @@ For details, see the [Installation Guide](../intro.md).
 EMSOptimizer manages each optimization case as a **project**. A project is represented by a folder under `project`. Project folders contain the following files.
 - **Optimization configuration files (YAML)**
     - `optimization.yaml`: Configuration for running the optimization, such as the number of iterations
-    - `mahcine.yaml`: Configuration related to the target device for shape optimization
-    - `optimization_problem.yaml`: Configuration defining the shape-optimization problem, including objectives and constraints
-- **Mesh files used as the base model for shape optimization** (`pre_geom2D.msh`, `rotor_mesh2D.msh` when a sliding-motion region is included)
-- **Shape-optimization analysis-case folders**
+    - `mahcine.yaml`: Configuration related to the target device for structural optimization
+    - `optimization_problem.yaml`: Configuration defining the structural-optimization problem, including objectives and constraints
+- **Mesh files used as the base model for structural optimization** (`pre_geom2D.msh`, `rotor_mesh2D.msh` when a sliding-motion region is included)
+- **Structural-optimization analysis-case folders**
     - Each analysis-case folder contains a JSON file with the same name. These are input files for the `pyemsol` electromagnetic simulator package or the auxiliary analysis tool `eMachineSim`.
 :::info
 When optimizing benchmark functions, only `optimization.yaml` is required.
 :::
 :::info
-Since v0.7.0, mesh files can also be placed inside shape-optimization analysis-case folders. This allows different mesh resolutions for different analysis cases, although physical IDs and similar information must be consistent across all meshes.  
+Since v0.7.0, mesh files can also be placed inside structural-optimization analysis-case folders. This allows different mesh resolutions for different analysis cases, although physical IDs and similar information must be consistent across all meshes.  
 If a mesh is not placed in an analysis-case folder, the mesh in the project folder is used for all cases as before.
 :::
 
@@ -61,9 +61,9 @@ python emsopt.py run {プロジェクト名}
 ### Basic optimization workflow
 **The basic workflow for optimization with EMSOptimizer is as follows.**
 1. Create a new project folder under the `project` folder, or clone an existing project with the `cp_proj` command from the CLI.
-2. For shape optimization, place the mesh files and analysis-case folders in the project folder.
-3. For shape optimization, configure `machine.yaml` according to the mesh files and analysis cases.
-4. For shape optimization, define the optimization problem to solve (for example, maximizing average torque) in `optimization_problem.yaml`.
+2. For structural optimization, place the mesh files and analysis-case folders in the project folder.
+3. For structural optimization, configure `machine.yaml` according to the mesh files and analysis cases.
+4. For structural optimization, define the optimization problem to solve (for example, maximizing average torque) in `optimization_problem.yaml`.
 5. Configure the optimization method and other settings in `optimization.yaml`.
 6. Optionally create a study with the `mk_study` command.
 7. Run the optimization with the `run` command from the CLI.

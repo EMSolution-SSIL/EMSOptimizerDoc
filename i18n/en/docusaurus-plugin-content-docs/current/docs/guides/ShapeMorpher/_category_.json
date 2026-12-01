@@ -1,0 +1,8 @@
+{
+  "label": "ShapeMorpher",
+  "position": 12,
+  "link": {
+    "type": "generated-index",
+    "description": "This section introduces ShapeMorpher implementation examples from core/shape_morpher in EMSOptimizer."
+  }
+}

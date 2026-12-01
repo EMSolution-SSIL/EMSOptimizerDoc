@@ -3,10 +3,10 @@ sidebar_position: 3
 ---
 
 # Defining the Optimization Problem
-This page introduces the definition of an optimization problem for shape optimization.
+This page introduces the definition of an optimization problem for structural optimization.
 
 ## Configuring the Optimization Problem
-In EMSOptimizer, the optimization problem for shape optimization is managed with `opimization_problem.yaml`.
+In EMSOptimizer, the optimization problem for structural optimization is managed with `opimization_problem.yaml`.
 The following optimization problem is defined through `opimization_problem.yaml`.
 ```math
 \begin{align*}

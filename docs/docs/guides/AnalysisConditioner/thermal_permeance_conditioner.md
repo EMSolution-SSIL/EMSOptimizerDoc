@@ -2,7 +2,7 @@
 sidebar_position: 3
 ---
 
-# phase_conditioner
+# thermal_permeance_conditioner
 [マルチフィジックス最適化](../../../showcase/IPM8P48S/pto_multiphysics.md)用の仮想的なクニック点設定。
 
 ## 概要
@@ -19,7 +19,7 @@ sidebar_position: 3
 ## 設定可能なキーワード引数一覧
 `full_scale_temperature`: 最大温度を想定した参照温度値。  
 `source_case`: 熱解析ケース名。デフォルト値は`thermal`。  
-`target_case`: クニック点設定を行うターゲットケース名。デフォルト値は`transinet_demag`。  
+`target_case`: クニック点設定を行うターゲットケース名。デフォルト値は`transient_demag`。  
 `magnet_property_ids`: 対象とする永久磁石プロパティID。デフォルト値は`[50000, 50001]`。  
 `reference_temperature`: 常温を想定した参照温度値。デフォルト値は`25.0`。  
 `maximum_check_permeance`: `full_scale_temperature`におけるクニック点相当パーミアンス係数。`2.0`。  

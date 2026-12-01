@@ -8,7 +8,7 @@ Compared with the `Dmodel` project, `Dmodel_moo` is configured for multi-objecti
 
 ## optimization.yaml (`Dmodel_moo` project)
 The contents of `optimization.yaml`, which configures the optimization, are shown below.  
-For this multi-objective shape optimization, the `decomposition_ensemble` multi-objective optimization algorithm is selected. See the [corresponding documentation page](../../docs/guides/Optimizer/decomposition_ensemble.md) for details.
+For this multi-objective structural optimization, the `decomposition_ensemble` multi-objective optimization algorithm is selected. See the [corresponding documentation page](../../docs/guides/Optimizer/decomposition_ensemble.md) for details.
 ```yaml
 evaluator:
   name: pyemsol_shape_evaluator
