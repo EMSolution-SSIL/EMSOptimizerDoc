@@ -6,6 +6,7 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import versionedBlogDocsLinks from './src/remark/versionedBlogDocsLinks.js';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -62,6 +63,7 @@ const config = {
           rehypePlugins: [rehypeKatex],
         },
         blog: {
+          beforeDefaultRemarkPlugins: [versionedBlogDocsLinks],
           showReadingTime: true,
           feedOptions: {
             type: ['rss', 'atom'],

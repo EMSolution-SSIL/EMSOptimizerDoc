@@ -31,3 +31,13 @@ $env:GIT_USER="<Your GitHub username>"
 npm run deploy
 ```
 This will build the documentation and deploy it to the `gh-pages` branch of your repository. It might take a few minutes for the changes to be reflected on the live site.
+
+## 4. Linking to versioned docs from blog posts
+
+Write the target version in each blog link, including pre-release posts:
+
+```md
+[Configuration](/docs/0.7.1/docs/guides/optimization_config)
+```
+
+The blog link plugin uses `versions.json` to choose the published URL at build time. A version newer than the latest release links to `/docs/next/...`, the latest release links to `/docs/...`, and older releases link to `/docs/<version>/...`. When a new version is added to `versions.json`, existing blog posts need no link edits. For an unreleased version, the blog filename must include the same version, such as `12-01-pre-release-v0.7.1.md`.
