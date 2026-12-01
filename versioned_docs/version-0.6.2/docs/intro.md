@@ -10,9 +10,9 @@ sidebar_position: 1
 - EMSOptEngine
     - EMSOptFree駆動用のpythonパッケージです。EMSOptFreeを動作させるためには本パッケージのインストールが必要です。
 - EMSOptAnalyzer
-    - 形状最適化における形状定義および解析を行うpythonパッケージです。形状最適化を行う場合は上記2点に加えてインストールが必要です。
+    - 構造最適化における形状定義および解析を行うpythonパッケージです。構造最適化を行う場合は上記2点に加えてインストールが必要です。
 
-また、**EMSOptimizerの形状最適化機能を動作させるには以下の関連パッケージ群が必要です\***。
+また、**EMSOptimizerの構造最適化機能を動作させるには以下の関連パッケージ群が必要です\***。
 - pyemsol
     - 電磁界シミュレータエンジンEMSolutionのpython版パッケージです。EMSOptAnalyzerを駆動させるために必要です。
 :::info
@@ -22,7 +22,7 @@ EMSOptAnalyzerの駆動には専用のpyemsolが必要です。これはEMSOptAn
     - eMotorSolutionのpython APIです。eMotorSolutionとEMSOptimizerを連携させたい場合にインストールします。連携機能については[発展的なトピック > eMotorSolutionとの連携](./advanced/link_ems.md)をご覧ください。
 - CodeMeterライセンスキー**
 
-*形状最適化用の関連パッケージ群が無い状態でも、形状最適化を除いた一部機能（ベンチマーク関数による最適化アルゴリズムのテストなど）は利用可能です。
+*構造最適化用の関連パッケージ群が無い状態でも、構造最適化を除いた一部機能（ベンチマーク関数による最適化アルゴリズムのテストなど）は利用可能です。
 
 **EMSOptimizerパッケージ群の一部および関連パッケージ群はCodeMeterによってライセンスプロテクトされており、利用にはライセンス認証が必要です。
 

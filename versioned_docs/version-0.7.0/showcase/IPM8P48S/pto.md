@@ -50,7 +50,7 @@ ems_shape_builder:
   name: HoleMagnet55
 ```
 
-今回は単目的形状最適化を行うため、最適化手法に`cmaes`を設定しています。  
+今回は単目的構造最適化を行うため、最適化手法に`cmaes`を設定しています。  
 ここで、`bounds`に設定しているのは`HoleMagnet55`寸法パラメータの上下限値です。IPM8P48Sのオリジナルモデルを参考に設定しています。
 ```yaml
 evaluator:

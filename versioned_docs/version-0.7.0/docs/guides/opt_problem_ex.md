@@ -6,7 +6,7 @@ sidebar_position: 7
 
 ## 概要
 
-このページでは、形状最適化において `optimization_problem.yaml` に設定できる評価用関数群を紹介します。
+このページでは、構造最適化において `optimization_problem.yaml` に設定できる評価用関数群を紹介します。
 これらの関数は、pyemsol解析結果の作業ディレクトリを参照し、目的関数、制約条件、その他メトリクスとして利用する値を計算します。
 
 ## import
@@ -42,7 +42,7 @@ kwargs:
 すべての評価用関数は、pyemsol解析結果の作業ディレクトリ `working_dir` を引数として受け取ります。
 
 :::info
-`working_dir` は形状最適化実行時にEMSOptimizer内部で自動的に渡されます。
+`working_dir` は構造最適化実行時にEMSOptimizer内部で自動的に渡されます。
 そのため、`optimization_problem.yaml` の `kwargs` には記載不要です。記載した場合も無視されます。
 :::
 

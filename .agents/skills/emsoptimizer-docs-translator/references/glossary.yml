@@ -85,15 +85,18 @@
   en: single-objective optimization
 - ja: 多目的最適化
   en: multi-objective optimization
-- ja: 形状最適化
-  en: shape optimization
+- ja: 構造最適化
+  en: structural optimization
 - ja: トポロジー最適化
   en: topology optimization
 - ja: 寸法最適化
-  en: dimensional optimization
+  en: sizing optimization
   注記: 現行ドキュメントで、パラメータ化された部品寸法を指す場合に使用する。
 - ja: パラメータ最適化
   en: parameter optimization
+- ja: 境界形状最適化
+  en: shape optimization
+  注記: 現行ドキュメントで、材料境界の変形（shape morphing）を指す場合に使用する。
 - ja: 同時最適化
   en: simultaneous optimization
 - ja: 目的関数

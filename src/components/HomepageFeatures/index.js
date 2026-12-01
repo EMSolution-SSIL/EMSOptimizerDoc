@@ -7,7 +7,7 @@ const FeatureList = [
   {
     title: translate({
       id: 'homepage.features.shapeOptimization.title',
-      message: '幅広い形状最適化手法のサポート',
+      message: '幅広い構造最適化手法のサポート',
     }),
     Svg: require('@site/static/img/shape_optimization.svg').default,
     description: translate({
@@ -37,7 +37,7 @@ const FeatureList = [
     description: translate({
       id: 'homepage.features.emsolution.description',
       message:
-        '形状最適化には、複雑かつ高効率な形状解析が必要です。EMSOptimizerは、強力かつ高効率なシミュレーションエンジンであるEMSolutionによって駆動されています。EMSolutionはPythonにバインドされており（pyemsol）、EMSOptimizerの最適化アルゴリズムと連携することで電気機器の効率的な最適化を実現します。',
+        '構造最適化には、複雑かつ高効率な形状解析が必要です。EMSOptimizerは、強力かつ高効率なシミュレーションエンジンであるEMSolutionによって駆動されています。EMSolutionはPythonにバインドされており（pyemsol）、EMSOptimizerの最適化アルゴリズムと連携することで電気機器の効率的な最適化を実現します。',
     }),
   },
 ];

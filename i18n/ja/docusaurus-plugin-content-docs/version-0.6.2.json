@@ -80,7 +80,7 @@
     "description": "The label for category 'Dmodel' in sidebar 'showcase'"
   },
   "sidebar.showcase.category.Dmodel.link.generated-index.description": {
-    "message": "ベンチマークモータモデル「Dmodel」[1]の形状最適化例をご紹介します。",
+    "message": "ベンチマークモータモデル「Dmodel」[1]の構造最適化例をご紹介します。",
     "description": "The generated-index page description for category 'Dmodel' in sidebar 'showcase'"
   },
   "sidebar.showcase.category.IPM8P48S": {
@@ -88,7 +88,7 @@
     "description": "The label for category 'IPM8P48S' in sidebar 'showcase'"
   },
   "sidebar.showcase.category.IPM8P48S.link.generated-index.description": {
-    "message": "バーチャルモータモデル「IPM8P48S」[16]の形状最適化例をご紹介します。",
+    "message": "バーチャルモータモデル「IPM8P48S」[16]の構造最適化例をご紹介します。",
     "description": "The generated-index page description for category 'IPM8P48S' in sidebar 'showcase'"
   }
 }

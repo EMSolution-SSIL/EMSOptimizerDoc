@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # 計算ノード間分散処理
 ## 概要
-EMSOptimizerは形状最適化において、形状評価の並列処理に加え、複数の計算ノードを利用した分散処理に対応しています。  
+EMSOptimizerは構造最適化において、形状評価の並列処理に加え、複数の計算ノードを利用した分散処理に対応しています。  
 分散処理にはDask Distributedパッケージ\[18\]が提供するclient / scheduler / worker間連携を利用しています。分散処理機能を有効化するには、`optimization.yaml` > `enable_dask_distribution`を`True`に設定します。
 :::info
 分散処理機能を利用するには以下の2点が必要です。
@@ -14,10 +14,10 @@ EMSOptimizerは形状最適化において、形状評価の並列処理に加�
 
 ## 計算ノード構成図
 ![dask分散_計算ノード構成図](/img/dask_distributed.png)
-- EMSOptimizerでは、`run`コマンドによって形状最適化を実行した計算ノードがclientノードとなります。
+- EMSOptimizerでは、`run`コマンドによって構造最適化を実行した計算ノードがclientノードとなります。
 - schedulerノードとworkerノードは別途配置します。workerノード群はschedulerノードに接続します。
 - 分散処理有効化時、
-    - clientノードが形状最適化を実行すると、schedulerノードに形状評価タスクが渡されます。
+    - clientノードが構造最適化を実行すると、schedulerノードに形状評価タスクが渡されます。
     - schedulerノードは渡されたタスクを分割してworkerノードに分配します。
     - 各workerノード内ではmultiprocessingによってタスクをさらに分割して並列処理します。
         - したがって、総並列処理数は`（workerノードの数）×（各workerノード内での並列処理数）`となります。
@@ -66,4 +66,4 @@ dask worker tcp://{schedulerノードのIPアドレス}:{ポート番号} --nwor
 - `resource_dir: {共有フォルダへのパス}`
     - 最適化の中間ファイル等は`resource_dir`に集約されるため、`resource_dir`にはclient, schedulerおよびworkerノード群の全てからアクセス可能な共有フォルダを指定します。
 4. clientノードから、`run`コマンドによって最適化を実行します。
-    - 形状最適化中、形状評価タスクが自動的にworkerノード群に分配されます。
+    - 構造最適化中、形状評価タスクが自動的にworkerノード群に分配されます。

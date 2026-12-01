@@ -11,8 +11,7 @@ sidebar_position: 1
 2. 作成したファイル内に、対応するコアオブジェクトのインターフェースを継承したpythonクラスを実装する（下記は`evaluator`の例）。
 ```py
 class UserDefinedEvaluator(EvaluatorInterface):
-    def __init__(self, kwarg1: int):
-        ...
+    def __init__(self, kwarg1: int): ...
 ```
 :::info
 各コアオブジェクトのインターフェースについてはユーザガイドセクション内の各コアオブジェクトのページをご覧ください。
@@ -20,6 +19,8 @@ class UserDefinedEvaluator(EvaluatorInterface):
 3. 作成したファイル内に、対応するコアオブジェクト生成用デコレータ付きのインスタンス化関数（ファクトリ関数）を定義する。
 ```py
 from emsopt_engine.registry import evaluator
+
+
 @evaluator("user_defined_evaluator")
 def build_user_defined_evaluator(kwarg1: int) -> EvaluatorInterface:
     return UserDefinedEvaluator(kwarg1)
@@ -59,7 +60,9 @@ class EvaluatorInterface(ABC):
         """
 
     @abstractmethod
-    def evaluate_parallel(self, population: Population, num_processes: int | None = None) -> Population:
+    def evaluate_parallel(
+        self, population: Population, num_processes: int | None = None
+    ) -> Population:
         """Evaluate individuals (parallelized)
         Args:
             population: Population instance
@@ -103,6 +106,8 @@ EMSOptimizerは実行時、
 冒頭の例では、
 ```py
 from emsopt_engine.registry import evaluator
+
+
 @evaluator("user_defined_evaluator")
 def build_user_defined_evaluator() -> EvaluatorInterface:
     return UserDefinedEvaluator()
@@ -123,7 +128,7 @@ from .examples import rastrigin, zdt1, user_defined
 - を有している。ユーザは`optimizer`を自作する際、**インターフェースに加えてどちらかの基底クラスを継承する必要がある**。
 - ファクトリ関数へ`dim`と`num_obj`というキーワード引数が自動的に設定される。したがって、**`optimizer`のファクトリ関数は`dim`と`num_obj`を引数に設定する必要がある**。
 :::info
-この引数の自動設定の仕組みは、「形状最適化時に`dim`と`num_obj`を動的に設定する」ためのものです。ほかのコアオブジェクトや`optimization_problem.yaml`などの設定と齟齬が生じないよう、EMSOptimizerが内部でこれらの引数を自動的に計算・設定します。
+この引数の自動設定の仕組みは、「構造最適化時に`dim`と`num_obj`を動的に設定する」ためのものです。ほかのコアオブジェクトや`optimization_problem.yaml`などの設定と齟齬が生じないよう、EMSOptimizerが内部でこれらの引数を自動的に計算・設定します。
 :::
 
 #### Example
@@ -147,8 +152,7 @@ class CMAES(SOOptimizerBase, OptimizerInterface):
         bounds: tuple[float, float] | list[tuple[float, float]] | None = None,
         seed: int | None = None,
         population_size: int | None = None,
-    ) -> None:
-        ...
+    ) -> None: ...
 ```
 - `cmaes`実装は単目的最適化アルゴリズムであるため、`SOOptimizerBase`を継承しています。`SOOptimizerBase`にはエリート解管理の仕組みなどが実装されており、その仕組みは`CMAES`クラス内でも利用可能です。
 ```py
@@ -174,8 +178,8 @@ def build_cmaes(
 - `dim: int`, `num_obj: int`をファクトリ関数のキーワード引数に受け取っています。このうち`num_obj`は`CMAES`クラスの処理には不要であるため特に使われていません（`optimizer`ファクトリ関数の契約上、キーワード引数としては存在しなければならない）。  
 多目的最適化実装においては`num_obj`を目的関数の数として各種処理に利用できます。
 
-## 形状最適化評価用関数の自作
-`optimization_problem.yaml`に設定できる形状最適化時の評価用関数は`core/opt_problem_functions.py`に実装があり、これらの関数もコアオブジェクトと類似のシステムによってレジストリへ登録されています。したがって、ユーザは自作の評価用関数を作成・登録することも可能です。
+## 構造最適化評価用関数の自作
+`optimization_problem.yaml`に設定できる構造最適化時の評価用関数は`core/opt_problem_functions.py`に実装があり、これらの関数もコアオブジェクトと類似のシステムによってレジストリへ登録されています。したがって、ユーザは自作の評価用関数を作成・登録することも可能です。
 
 以下は`average_torque`（平均トルク評価関数）の実装例です。
 ```py

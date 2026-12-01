@@ -107,7 +107,7 @@ bad_mesh_threshold: 0.05
 
 ## optimization.yaml（`Dmodel`プロジェクト）
 次に、最適化を設定する`optimization.yaml`の内容を確認します。  
-今回は単目的形状最適化のため、`evaluator`は`pyemsol_shape_evaluator`で固定、最適化手法には単目的最適化アルゴリズム`cmaes`（乱数シード固定）を設定しています。  
+今回は単目的構造最適化のため、`evaluator`は`pyemsol_shape_evaluator`で固定、最適化手法には単目的最適化アルゴリズム`cmaes`（乱数シード固定）を設定しています。  
 ```yaml
 evaluator:
   name: pyemsol_shape_evaluator

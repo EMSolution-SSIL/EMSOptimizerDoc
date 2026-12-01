@@ -11,6 +11,7 @@ sidebar_position: 3
 ```yaml
 # Basic Settings
 analysis_dimension: str ("2D" | "3D") = "2D"
+shape_source_geometry: str | null = null
 design_target: str ("pre_geom" | "rotor") = "rotor"
 coordinate: str ("Cartesian" | "Polar") = "Cartesian"
 has_sym_region: bool = False
@@ -62,12 +63,12 @@ ems_project_filepath: str | null = null
 - `analysis_dimension: str ("2D" | "3D")` ... 取り扱う電気機器ベースモデルメッシュの次元。
 :::warning
 v0.7.0時点では，3Dの計算に以下の制約があります。  
-- `level_set_function`を使用する場合，`use_implicit_domain_meshing`は`True`でなければならない  
 - `level_set_function`に`pyemsol_density`は設定できない
 :::
-- `design_target: str ("pre_geom" | "rotor")` ... 形状最適化のターゲット。
+- `shape_source_geometry: str | null` ... `shape_morpher`が変形元として使用するジオメトリファイルへのパス。`shape_morpher`を使用しない場合は省略します。
+- `design_target: str ("pre_geom" | "rotor")` ... 構造最適化のターゲット。
 :::info
-電磁界シミュレータEMSolution(pyemsol)では入力メッシュファイルが以下の2つに分かれるため、このコンフィグによってどちらを形状最適化するか指定します。   
+電磁界シミュレータEMSolution(pyemsol)では入力メッシュファイルが以下の2つに分かれるため、このコンフィグによってどちらを構造最適化するか指定します。   
 - `pre_geom`: 運動を伴わないモデルメッシュ
 - `rotor`: スライド運動部モデルメッシュ（モデルがスライド運動を伴う場合のみ入力）  
 
@@ -75,8 +76,8 @@ v0.7.0時点では，3Dの計算に以下の制約があります。
 :::
 - `coordinate: str ("Cartesian" | "Polar")` ... 計算に用いる座標系。
 :::info
-直交座標系を用いる形状最適化では`Cartesian`を指定します。  
-一方、例えば同期モータの形状最適化の場合は極座標系（半径と角度）を用いてモデル定義を行うため、`Polar`を指定します。
+直交座標系を用いる構造最適化では`Cartesian`を指定します。  
+一方、例えば同期モータの構造最適化の場合は極座標系（半径と角度）を用いてモデル定義を行うため、`Polar`を指定します。
 :::
 - `has_sym_region: bool` ... 鏡面対称領域の有無。鏡面対称領域には設計領域の形状が鏡面コピーされます。
 :::info

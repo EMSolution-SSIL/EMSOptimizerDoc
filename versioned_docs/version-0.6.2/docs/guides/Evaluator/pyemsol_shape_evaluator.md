@@ -3,7 +3,7 @@ sidebar_position: 5
 ---
 
 # pyemsol_shape_evaluator
-pyemsolによる形状最適化の評価実装。
+pyemsolによる構造最適化の評価実装。
 
 ## 概要
 以下の条件下で形状評価を行います。ただし、`ls_function`, `ems_shape_builder`, `analysis_conditioner`がそれぞれ未設定の場合はそれに関連する処理は無視されます。

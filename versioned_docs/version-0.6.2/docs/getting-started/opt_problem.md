@@ -3,10 +3,10 @@ sidebar_position: 3
 ---
 
 # 最適化問題の設定（optimization_problem.yaml）
-ここでは、形状最適化における最適化問題の定義について紹介します。
+ここでは、構造最適化における最適化問題の定義について紹介します。
 
 ## 最適化問題の設定
-EMSOptimizerでは、形状最適化における最適化問題を`opimization_problem.yaml`によって管理します。
+EMSOptimizerでは、構造最適化における最適化問題を`opimization_problem.yaml`によって管理します。
 `opimization_problem.yaml`を通じて、以下の最適化問題を定義します。
 ```math
 \begin{align*}

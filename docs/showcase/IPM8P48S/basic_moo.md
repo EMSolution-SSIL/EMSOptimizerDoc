@@ -109,7 +109,7 @@ bad_mesh_threshold: 0.02
 
 ## optimization.yaml（`IPM8P48S_moo`プロジェクト）
 次に、最適化を設定する`optimization.yaml`の内容を確認します。  
-今回は多目的形状最適化のため、最適化手法に多目的最適化アルゴリズム`decomposition_ensemble`を設定しています。本アルゴリズムの詳細については[docsの該当ページ](../../docs/guides/Optimizer/decomposition_ensemble.md)をご覧ください。  
+今回は多目的構造最適化のため、最適化手法に多目的最適化アルゴリズム`decomposition_ensemble`を設定しています。本アルゴリズムの詳細については[docsの該当ページ](../../docs/guides/Optimizer/decomposition_ensemble.md)をご覧ください。  
 ```yaml
 evaluator:
   name: pyemsol_shape_evaluator

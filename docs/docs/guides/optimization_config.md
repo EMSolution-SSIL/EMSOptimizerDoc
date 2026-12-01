@@ -25,6 +25,7 @@ level_set_function: = None
 ems_shape_builder: = None
   name: str
   kwargs: dict[str, Any] = {}
+  regenerate_mesh: bool = True
 
 # Optimization Settings
 num_iteration: int
@@ -95,9 +96,16 @@ response_surface:
 - `ems_shape_builder` ... 最適化で使用するeMotorSolution Shape Builder実装。省略可能。
     - `name: str` ... 実装名
     - `kwargs: dict[str, Any]` ... キーワード引数
+    - `regenerate_mesh: bool` ... 個体ごとにeMotorSolutionによるメッシュ生成を行うかどうか。`ems_shape_builder`が寸法等の変更を伴わない（巻線パラメータなどの変更に限定される）場合は固定のメッシュを使用できるため、`False`に設定してよい。
+- `shape_morpher` ... 最適化で使用するeMotorSolution Shape Builder実装。省略可能。
+    - `name: str` ... 実装名
+    - `kwargs: dict[str, Any]` ... キーワード引数
 :::info
-後半3つのコアオブジェクト設定は省略可能です。使用したいもののみ設定してください。  
-特に、`evaluator`にベンチマーク関数を使用した場合は3つすべて無関係のため省略可能です（設定しても無視されます）。
+後半4つのコアオブジェクト設定は省略可能です。使用したいもののみ設定してください。  
+特に、`evaluator`にベンチマーク関数を使用した場合は4つすべて無関係のため省略可能です（設定しても無視されます）。
+:::
+:::info `ems_shape_builder`と`shape_morpher`の併用時の制約
+v0.7.1時点、`ems_shape_builder` > `regenerate_mesh`が`False`（メッシュの再生成を伴わない場合）のみ`shape_morpher`と同時設定が可能です。
 :::
 
 ### 最適化設定
@@ -106,9 +114,9 @@ response_surface:
 ここでは、イテレーションは以下の通り定義します。  
 「`optimizer`が評価対象を`evaluator`に渡し、`evaluator`が評価し、`optimizer`が更新処理をする一連のプロセス」
 :::
-- `enable_parallelization: bool`... 並列処理の有効化／無効化。有効化時、形状最適化における形状評価を並列化する。
+- `enable_parallelization: bool`... 並列処理の有効化／無効化。有効化時、構造最適化における形状評価を並列化する。
 - `num_processes: int | null` ... 並列処理の有効化時、並列処理プロセス数。`null`の場合、PCのCPU数から自動的に設定される。
-- `enable_dask_distribution: bool` ... 分散処理の有効化／無効化。有効化時、形状最適化における形状評価を別途立ち上げたworkerノード群に分散する。
+- `enable_dask_distribution: bool` ... 分散処理の有効化／無効化。有効化時、構造最適化における形状評価を別途立ち上げたworkerノード群に分散する。
 - `dask_scheduler_url: str | null` ... 分散処理の有効化時、workerノード群が接続されたschedulerノードへのアドレス。
 - `num_chunks: int | null` ... 分散処理の有効化時、分散処理数。形状評価タスクは`num_chunks`に分割され、アクティブなworker群に分配される。さらに`enable_parallelization`が`True`ならば、worker内では`num_processes`の数だけプロセス並列して形状評価タスクを処理する。
 :::info
@@ -116,7 +124,7 @@ response_surface:
 :::
 
 ### 出力設定
-- `resource_dir: str | null` ... 形状最適化における作業用フォルダ名。中間ファイル等の出力先であり、eMotorSolution APIやpyemsolの計算結果が格納される。`null`（未指定）の場合、プロジェクトフォルダ内に`resources`ディレクトリが自動的に作られ、作業用フォルダとして使用されます（形状最適化時のみ）。
+- `resource_dir: str | null` ... 構造最適化における作業用フォルダ名。中間ファイル等の出力先であり、eMotorSolution APIやpyemsolの計算結果が格納される。`null`（未指定）の場合、プロジェクトフォルダ内に`resources`ディレクトリが自動的に作られ、作業用フォルダとして使用されます（構造最適化時のみ）。
 - `output_dir: str | null` ... 最適化経過の出力先フォルダ名。`null`（未指定）の場合、プロジェクトフォルダ内に`opt_progress`ディレクトリが自動的に作られ、出力先フォルダとして使用されます。
 - `output_interval: int` ... GUIを含む出力全体のインターバル。1なら毎イテレーション、2なら2イテレーションに1回、...と出力します。
 - `output_control` ... 各出力ファイルの設定。

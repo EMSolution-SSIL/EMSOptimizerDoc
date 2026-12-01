@@ -147,6 +147,23 @@ machine.yaml を読み込み、設計対象メッシュを解析したうえで�
 このコマンドの実行にはEMSOptAnalyzerパッケージが必要です。
 :::
 
+### create_shape_template
+#### Usage
+```sh
+python emsopt.py create_shape_template {元GEOパス} --recipe {レシピYAMLパス} --output-dir {出力ディレクトリ} [--validate-with-gmsh] [--overwrite]
+```
+#### Description
+レシピYAMLファイルから境界形状最適化用のテンプレート、制御点定義YAMLファイル、変換レポートJSONを作成します。元GEOは変更しません。  
+生成したテンプレートと定義は`machine.yaml`の`shape_source_geometry`と`optimization.yaml`の`shape_morpher.kwargs.definition_file`で参照します。詳しい手順は[境界形状最適化ハンドブック](../advanced/shape_morphing.md)を参照してください。  
+#### --recipe \{レシピYAMLパス\}
+変形対象の最終Curve/Surface ID、制御点、材料境界を定義したYAMLファイルを指定します。  
+#### --output-dir \{出力ディレクトリ\}
+生成物の保存先となる既存ディレクトリを指定します。出力名は元GEOのファイル名から自動設定されます。  
+#### --validate-with-gmsh
+ゼロ変位の候補GEOをGmshでメッシュ化して検証します。`GMSH_EXE_PATH`にGmsh実行ファイルのパスが必要です。  
+#### --overwrite
+同名の生成物がある場合に置き換えます。レシピに変位量の記載があり、出力先に`optimization.yaml`がある場合は、既存の`optimizer.kwargs.bounds`も置き換えます。`optimization.yaml`の設定内容は保持されますが、コメントや書式は保持されません。  
+
 ## 実行処理
 ### run
 #### Usage
@@ -284,6 +301,26 @@ python emsopt.py check {プロジェクト名} [--project-root {プロジェク�
 参照するスタディ名。未指定の場合、プロジェクト直下のコンフィグファイルを元に`defaults`スタディが作成・参照される。
 #### --run-id \{ランID\}
 参照するランID。未指定の場合、最新ランが参照される。
+
+### export_candidate
+#### Usage
+```sh
+python emsopt.py export_candidate {プロジェクト名} --study-name {スタディ名} --run-id {ランID} (--candidate-id {候補ID} | --selection best_feasible) --output-dir {新規出力ディレクトリ} [--project-root {プロジェクトルート}]
+```
+#### Description
+指定したスタディとランに保存済みの候補を後処理用ディレクトリへエクスポートします。候補の再評価や別ランからの成果物の補完は行いません。`candidate_manifest.json`（schema version `2.0`）には、候補の選定情報、設計変数・評価値、メッシュ、解析ケースの元入力と実評価入力、eMotorSolutionプロジェクト、および各成果物のSHA-256を記録します。出力先が既に存在する場合は上書きせずエラーになります。
+#### --study-name \{スタディ名\}
+対象のスタディ名。必須です。
+#### --run-id \{ランID\}
+対象のランID（例：`run_0001`）。必須です。
+#### --candidate-id \{候補ID\}
+保存済み候補のIDを明示します。`--selection`との同時指定はできません。多目的最適化の候補にはこの指定を使用します。
+#### --selection best_feasible
+単目的最適化のランから、保存済みの実行可能候補のうち最良の候補を選びます。`--candidate-id`との同時指定はできません。
+#### --output-dir \{新規出力ディレクトリ\}
+エクスポート先の新しいディレクトリを指定します。必須です。既存のディレクトリは指定できません。
+#### --project-root \{プロジェクトルート\}
+プロジェクトフォルダのルートパス。未指定の場合、実行元ディレクトリの`projects`フォルダが参照されます。
 
 ### export_data
 #### Usage

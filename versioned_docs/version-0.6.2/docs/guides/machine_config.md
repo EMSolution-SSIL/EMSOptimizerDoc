@@ -41,9 +41,9 @@ ems_project_filepath: str | null = null
 実際の設定例は[Showcase](../../showcase/intro.md)をご覧ください。
 :::
 ### 基本設定
-- `design_target: str ("pre_geom" | "rotor")` ... 形状最適化のターゲット。
+- `design_target: str ("pre_geom" | "rotor")` ... 構造最適化のターゲット。
 :::info
-電磁界シミュレータEMSolution(pyemsol)では入力メッシュファイルが以下の2つに分かれるため、このコンフィグによってどちらを形状最適化するか指定します。   
+電磁界シミュレータEMSolution(pyemsol)では入力メッシュファイルが以下の2つに分かれるため、このコンフィグによってどちらを構造最適化するか指定します。   
 - `pre_geom`: 運動を伴わないモデルメッシュ
 - `rotor`: スライド運動部モデルメッシュ（モデルがスライド運動を伴う場合のみ入力）  
 
@@ -51,8 +51,8 @@ ems_project_filepath: str | null = null
 :::
 - `coordinate: str ("Cartesian" | "Polar")` ... 計算に用いる座標系。
 :::info
-直交座標系を用いる形状最適化では`Cartesian`を指定します。  
-一方、例えば同期モータの形状最適化の場合は極座標系（半径と角度）を用いてモデル定義を行うため、`Polar`を指定します。
+直交座標系を用いる構造最適化では`Cartesian`を指定します。  
+一方、例えば同期モータの構造最適化の場合は極座標系（半径と角度）を用いてモデル定義を行うため、`Polar`を指定します。
 :::
 - `has_sym_region: bool` ... 鏡面対称領域の有無。鏡面対称領域には設計領域の形状が鏡面コピーされます。
 :::info

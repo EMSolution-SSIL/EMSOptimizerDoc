@@ -120,7 +120,7 @@ bad_mesh_threshold: 0.001
 
 ## optimization.yaml（`MagneticShield3D`プロジェクト）
 次に、最適化を設定する`optimization.yaml`の内容を確認します。  
-今回は単目的形状最適化のため，`optimizer`に`cmaes`を指定しています。  
+今回は単目的構造最適化のため，`optimizer`に`cmaes`を指定しています。  
 また，`level_set_function`は`ngnet`とし，設計領域を含む`[[0, 0.140], [0, 0.140], [0, 0.140]]`の範囲にガウス基底関数を配置する設定です。
 ```yaml
 # optimization dependencies

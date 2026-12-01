@@ -8,7 +8,7 @@ sidebar_position: 2
 ## 概要
 以下の図は、EMSOptimizerの各機能（以下、コアオブジェクト）がどのように協働するかを示したものです。①→②→...→⑧が一連の処理（イテレーション）の流れとなっており、これを繰り返すことで最適化が進行します。  
 :::info
-②～⑦は形状最適化（＝`evaluator`が後述の`pyemsol_shape_evaluator`）の場合のみ実行されます。  
+②～⑦は構造最適化（＝`evaluator`が後述の`pyemsol_shape_evaluator`）の場合のみ実行されます。  
 これらの処理は`emsopt_analyzer`パッケージに含まれます。
 :::
 ![Concepts Overview](/img/concepts_overview.drawio.png)
@@ -37,17 +37,17 @@ EMSOptimizerではすぐに使用できるコアオブジェクトの実装例�
 - [`sphere`](../guides/Evaluator/sphere.md): 単目的最適化ベンチマークSphere関数\[11\]。
 - [`rastrigin`](../guides/Evaluator/rastrigin.md): 単目的最適化ベンチマークRastrigin関数\[11\]。
 - [`zdt1`](../guides/Evaluator/zdt1.md): 多目的最適化ベンチマークZDT1関数\[9\]。
-- [`pyemsol_shape_evaluator`](../guides/Evaluator/pyemsol_shape_evaluator.md): **形状最適化用の評価実装**。`ls_function`や`ems_shape_builder`によって定義された形状を電磁界シミュレータパッケージpyemsolを用いて解析し、`optimization_problem.yaml`に定義された目的関数および制約条件を計算します（`optimizer_problem.yaml`については[最適化問題の設定](./opt_problem.md)ページを参照）。  
+- [`pyemsol_shape_evaluator`](../guides/Evaluator/pyemsol_shape_evaluator.md): **構造最適化用の評価実装**。`ls_function`や`ems_shape_builder`によって定義された形状を電磁界シミュレータパッケージpyemsolを用いて解析し、`optimization_problem.yaml`に定義された目的関数および制約条件を計算します（`optimizer_problem.yaml`については[最適化問題の設定](./opt_problem.md)ページを参照）。  
 :::info
 `pyemsol_shape_evaluator`は`emsopt_analyzer`パッケージにて定義されおり、`examples`フォルダ内に実装はありません。  
-また、`pyemsol_shape_evaluator`による形状最適化の実行には`emsopt_analyzer`のインストールが必要です。
+また、`pyemsol_shape_evaluator`による構造最適化の実行には`emsopt_analyzer`のインストールが必要です。
 :::
-なお、`sphere`, `rastrigin`, `zdt1`は最適化ベンチマーク関数であり、形状最適化を実行する前に`optimizer`の性能をチェックするために活用することができます。
+なお、`sphere`, `rastrigin`, `zdt1`は最適化ベンチマーク関数であり、構造最適化を実行する前に`optimizer`の性能をチェックするために活用することができます。
 
-:::tip EMSOptimizerにおける形状最適化
-EMSOptimizerにおいては明確な「形状最適化モード」のようなものは存在しません。  
+:::tip EMSOptimizerにおける構造最適化
+EMSOptimizerにおいては明確な「構造最適化モード」のようなものは存在しません。  
 単に`evaluator`に`pyemsol_shape_evaluator`を設定することで、その内部で形状に対する諸々の計算が行われます。  
-したがって、ベンチマーク関数の最適化と全く同じように形状最適化を実行することが可能です（ただし、形状最適化時には`machine.yaml`と`optimization_problem.yaml`の設定が必要です）。
+したがって、ベンチマーク関数の最適化と全く同じように構造最適化を実行することが可能です（ただし、構造最適化時には`machine.yaml`と`optimization_problem.yaml`の設定が必要です）。
 :::
 
 ### Level Set Function
@@ -65,7 +65,7 @@ EMSOptimizerでは「設計領域内の各位置（正確には、設計領域�
 - [`ngnet_multi_material`](../guides/LevelSetFunction/ngnet_multi_material.md): 多材料表現型のNGnet関数\[3\]。
 
 ### AnalysisConditioner
-形状最適化における解析条件（電流位相角、磁化方向など）の動的な設定を担います。`evaluator`に`pyemsol_shape_evaluator`を設定したときに参照され、解候補ベクトル内の対応する変数を元に解析条件に関するパラメータを変更します。  
+構造最適化における解析条件（電流位相角、磁化方向など）の動的な設定を担います。`evaluator`に`pyemsol_shape_evaluator`を設定したときに参照され、解候補ベクトル内の対応する変数を元に解析条件に関するパラメータを変更します。  
 すなわち、このオブジェクトを設定することで解析条件を最適化対象に含めることが可能です。
 
 以下の実装例（`examples`フォルダ内）が利用可能です。

@@ -9,7 +9,7 @@ sidebar_position: 4
 - 最適化設定（`optimization.yaml`）を詳細に知りたい
 →[ユーザガイド > 最適化の設定](../guides/optimization_config.md)
 
-- 形状最適化における機器設定（`machine.yaml`）を詳細に知りたい
+- 構造最適化における機器設定（`machine.yaml`）を詳細に知りたい
 →[ユーザガイド > 機器設定](../guides/machine_config.md)
 
 - スタディ管理や出力の詳細を知りたい
@@ -27,5 +27,5 @@ sidebar_position: 4
 - AIエージェントの活用方法を知りたい
 → [発展的なトピック > AIを活用したコンフィグ設定](../advanced/ai_usage.md)
 
-- 形状最適化の実施例を見たい
+- 構造最適化の実施例を見たい
 → [Showcase](../../showcase/intro.md)

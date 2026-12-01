@@ -34,7 +34,7 @@ from emsopt_engine.individual import (
 `Individual` は1つの解候補を表し、設計変数ベクトルを `solution` に保持します。
 評価器（Evaluator）は、目的関数値、制約値、その他メトリクスを `Individual.metrics` に書き込みます。
 
-形状最適化時は、`optimization_problem.yaml` に設定した関数値が `metrics` や `label_values` に格納されます。
+構造最適化時は、`optimization_problem.yaml` に設定した関数値が `metrics` や `label_values` に格納されます。
 
 ### 制約違反量の扱い
 
@@ -107,7 +107,7 @@ class Individual:
 | `working_dir` | `str \| None` | `None` | その個体に割り当てられたpyemsol用の作業ディレクトリ |
 | `outcome_filepath` | `str \| None` | `None` | この個体に対応する形状ファイルパス |
 | `metrics` | `OptimizationProblemMetrics` | `OptimizationProblemMetrics()` | 評価値、制約値、その他メトリクスを格納する |
-| `label_values` | `dict[str, float]` | `{}` | 形状最適化時の評価関数名と評価結果を格納する |
+| `label_values` | `dict[str, float]` | `{}` | 構造最適化時の評価関数名と評価結果を格納する |
 | `record_info` | `EvaluationRecord` | `EvaluationRecord()` | 評価成功／失敗のステータスと失敗理由を保持する |
 
 #### 関連データ

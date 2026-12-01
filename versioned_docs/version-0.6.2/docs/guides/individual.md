@@ -62,7 +62,9 @@ class OptimizationProblemMetrics:
 class Individual:
     solution: list[float]
     outcome_filepath: str | None = None
-    metrics: OptimizationProblemMetrics = field(default_factory=OptimizationProblemMetrics)
+    metrics: OptimizationProblemMetrics = field(
+        default_factory=OptimizationProblemMetrics
+    )
 ```
 個体（1つの解候補）を表すデータクラスです。
 解ベクトルに加えて、その評価結果・制約違反量・可視化用メトリクスなどを`metrics`として保持します。
@@ -73,17 +75,16 @@ class Individual:
 
 #### `outcome_filepath: str | None`
 - この個体に対応する形状ファイルパス
-- 形状最適化時、EMSOptimizer内部で自動的に設定
+- 構造最適化時、EMSOptimizer内部で自動的に設定
 
 #### `metrics: OptimizationProblemMetrics`
 - 評価値・制約値・その他メトリクスを格納する `OptimizationProblemMetrics`インスタンス
 - 評価器（Evaluator）がこのフィールドに値をセットする想定
-- 形状最適化時は`optimization_problem.yaml`に設定した関数値がこのフィールドに格納される
+- 構造最適化時は`optimization_problem.yaml`に設定した関数値がこのフィールドに格納される
 
 ## `Population`
 ```python
-class Population(MutableMapping[int, Individual]):
-    ...
+class Population(MutableMapping[int, Individual]): ...
 ```
 最適化アルゴリズムで扱う個体群（Population）を管理するクラスです。
 `MutableMapping[int, Individual]` を継承しており、基本的に**辞書 (`dict`) とほぼ同じインターフェース**で個体を操作できます。  
@@ -138,17 +139,17 @@ class Population(MutableMapping[int, Individual]):
 ind = Individual(solution=[0.1, 0.5, 0.9])
 
 # 評価値・制約をセット
-ind.metrics.objectives = [1.23, 0.45]         # 2目的
-ind.metrics.ineq_constraints = [0.0, 0.2]     # 2つ目だけ違反
-ind.metrics.eq_constraints = [0.01]           # 0に近ければ近いほど良い
+ind.metrics.objectives = [1.23, 0.45]  # 2目的
+ind.metrics.ineq_constraints = [0.0, 0.2]  # 2つ目だけ違反
+ind.metrics.eq_constraints = [0.01]  # 0に近ければ近いほど良い
 
-print(ind.metrics.fitness)                    # _fitness 未設定なので objectives の和 = 1.68
-print(ind.metrics.constraint_violation)       # ineq + eq
+print(ind.metrics.fitness)  # _fitness 未設定なので objectives の和 = 1.68
+print(ind.metrics.constraint_violation)  # ineq + eq
 
 # 個体群の作成
 pop = Population()
-idx = pop.add_individual(ind)             # 自動で index=0 が割り当てられる
+idx = pop.add_individual(ind)  # 自動で index=0 が割り当てられる
 
 # 設計行列の取得
-X = pop.to_design_matrix()                # [[0.1, 0.5, 0.9]]
+X = pop.to_design_matrix()  # [[0.1, 0.5, 0.9]]
 ```
