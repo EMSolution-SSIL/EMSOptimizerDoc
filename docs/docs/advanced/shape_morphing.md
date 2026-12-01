@@ -7,7 +7,7 @@ sidebar_position: 7
 このページでは、Gmsh の `.geo` から形状テンプレートを作り、`shape_morpher` を設定して境界形状最適化を実行するまでの手順を説明します。  
 
 :::tip[テンプレートを介さないジオメトリ編集]
-EMSOptimizerでは汎用の形状最適化実装例として`control_point_boundary`を提供しています。この実装例は`create_shape_template`コマンドにより生成された`original_rotor_shape_template.geo` と `original_rotor_shape_morpher.yaml`を読み込み、あらかじめ配置された制御点に変位量を格納することで形状を作成します。**本ページでは上記コマンド・実装例の使用法について解説しています。**  
+EMSOptimizerでは汎用の`shape_morpher`実装例として`control_point_boundary`を提供しています。この実装例は`create_shape_template`コマンドにより生成された`original_rotor_shape_template.geo` と `original_rotor_shape_morpher.yaml`を読み込み、あらかじめ配置された制御点に変位量を格納することで形状を作成します。**本ページでは上記コマンド・実装例の使用法について解説しています。**  
 一方、ユーザは`machine.yaml` > `shape_source_geometry`に**任意のGEOファイルを指定し、独自の`shape_morpher`実装にて形状を編集することも可能です**。独自実装にあたっては、[shape_morpherインターフェース](../guides/ShapeMorpher/interface.md)および[コアオブジェクトの自作](./user_define.md)をご参照ください。  
 :::
 
@@ -30,7 +30,7 @@ EMSOptimizerでは汎用の形状最適化実装例として`control_point_bound
 
 ## 1. 元 GEO と recipe を準備する
 
-元 GEO で、動かす境界と隣接 Surface の**幾何演算後の最終 entity ID**、端点座標、Physical Surface、後続の GEO 式が参照する変数を確認します。recipe はこの ID を使って最終形状の一部を置き換えます。以下の YAML は説明用の**抜粋**です。単独で実行する設定ではないため、完全な構成は [Dmodel SynRM rotor recipe](https://github.com/satoh471/EMSOptimizer/blob/develop/next/projects/Dmodel_SynRM_shape_morphing/rotor_shape_recipe.yaml) を参照してください。
+元 GEO で、動かす境界と隣接 Surface の**幾何演算後の最終 entity ID**、端点座標、Physical Surface、後続の GEO 式が参照する変数を確認します。recipe はこの ID を使って最終形状の一部を置き換えます。
 
 ### 1.1 recipe の全体フォーマット
 

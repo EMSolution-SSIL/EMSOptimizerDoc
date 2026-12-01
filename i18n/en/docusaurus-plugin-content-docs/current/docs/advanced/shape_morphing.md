@@ -30,7 +30,7 @@ Place the template GEO and definition YAML in the same directory.
 
 ## 1. Prepare the source GEO and recipe
 
-In the source GEO, identify the **final entity IDs after geometry operations** for the boundaries to move and adjacent Surfaces, endpoint coordinates, Physical Surfaces, and variables referenced by later GEO expressions. The recipe uses these IDs to replace part of the final geometry. The YAML below is an **excerpt** for explanation and cannot be run alone. For the complete configuration, see the [Dmodel SynRM rotor recipe](https://github.com/satoh471/EMSOptimizer/blob/develop/next/projects/Dmodel_SynRM_shape_morphing/rotor_shape_recipe.yaml).
+In the source GEO, identify the **final entity IDs after geometry operations** for the boundaries to move and adjacent Surfaces, endpoint coordinates, Physical Surfaces, and variables referenced by later GEO expressions. The recipe uses these IDs to replace part of the final geometry.  
 
 ### 1.1 Overall recipe format
 
