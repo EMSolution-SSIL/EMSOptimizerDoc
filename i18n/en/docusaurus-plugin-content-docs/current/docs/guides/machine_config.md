@@ -52,6 +52,7 @@ levelset_reinit_weight: float = 0.2
 
 # eMotorSolution Link Settings
 ems_project_filepath: str | null = null
+mesh_timeout_sec: float = 30
 ```
 
 ## Details
@@ -247,6 +248,7 @@ Level set reinitialization is available when `pyemsol_density` is configured for
 
 ### eMotorSolution Link Settings
 `ems_project_filepath: str` ... File path to the eMotorSolution project file (.json) to integrate with EMSOptimizer.
+`mesh_timeout_sec: float` ... Mesh generation timeout when integrated with eMotorSolution.
 :::info
 See [Advanced Topics > Integration with eMotorSolution](../advanced/link_ems.md) for details about eMotorSolution integration.
 :::

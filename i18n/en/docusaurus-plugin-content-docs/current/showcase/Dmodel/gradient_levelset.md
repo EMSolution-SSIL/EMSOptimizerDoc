@@ -38,7 +38,7 @@ evaluator:
 optimizer:
   name: gradient_update
   kwargs:
-    init_value_filepath: "path/to/EMSOptimizer/projects/Dmodel_SynRM_gradient_ls/optimization_studies/default/resources/dry_run/transient/design_ls_parameters.csv"
+    init_value_filepath: projects/Dmodel_SynRM_gradient_ls/optimization_studies/default/resources/dry_run/transient/design_ls_parameters.csv
     diffusion_coef: 0.0  # 拡散無し
     move_limit: 0.0001
 level_set_function:

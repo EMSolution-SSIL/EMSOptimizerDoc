@@ -52,6 +52,7 @@ levelset_reinit_weight: float = 0.2
 
 # eMotorSolution Link Settings
 ems_project_filepath: str | null = null
+mesh_timeout_sec: float = 30
 ```
 
 ## Details
@@ -248,6 +249,7 @@ Implicit Domain Meshingの有効化時は以下の点を確認してください
 
 ### eMotorSolution Link Settings
 `ems_project_filepath: str` ... EMSOptimizerと連携したいeMotorSolutionプロジェクトファイル（.json）へのファイルパス。
+`mesh_timeout_sec: float` ... eMotorSolution連携時、メッシュ生成のタイムアウト。
 :::info
 eMotorSlution連携については[発展的なトピック > eMotorSolutionとの連携](../advanced/link_ems.md)をご覧ください。
 :::

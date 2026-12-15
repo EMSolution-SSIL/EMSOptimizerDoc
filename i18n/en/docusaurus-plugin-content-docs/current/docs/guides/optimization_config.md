@@ -105,7 +105,7 @@ The last four core object settings are optional. Configure only the objects you 
 When a benchmark function is used for `evaluator`, all four are irrelevant and can be omitted (any configured values are ignored).
 :::
 :::info Constraint on using `ems_shape_builder` with `shape_morpher`
-As of v0.7.1, `shape_morpher` can be used with `ems_shape_builder` only when `ems_shape_builder` > `regenerate_mesh` is `False` (no mesh regeneration).
+As of v0.7.1, `ems_shape_builder` and `shape_morpher` can be configured together only when `ems_shape_builder` > `regenerate_mesh` is `False` (no mesh regeneration).
 :::
 
 ### Optimization settings

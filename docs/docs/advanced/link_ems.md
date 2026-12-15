@@ -18,10 +18,19 @@ eMotorSolution APIはデフォルトのメッシュ生成ツールとしてgmsh�
 
 ## 機能一覧
 ### 寸法最適化
-eMotorSolutionと連携時、**コアオブジェクト`ems_shape_builder`による寸法最適化が実施可能です**。また、eMotorSolution連携時はeMotorSolution API経由でメッシュが動的に生成されます（したがって、EMSOptimizerプロジェクトフォルダにメッシュファイルは不要となります）。
+eMotorSolutionと連携時、**コアオブジェクト`ems_shape_builder`による寸法・パラメータ最適化が実施可能です**。
 :::info
 寸法最適化の設定方法については[基本の使い方 > EMSOptimizerのコンセプト](../getting-started/core_concepts.md)ページ、[ユーザガイド > 最適化の設定](../guides/optimization_config.md)ページ、ユーザガイド > eMotorSolution Shape Builderセクションなどを参照してください。  
 寸法最適化の実施例は[Showcase](../../showcase/IPM8P48S/pto.md)をご覧ください。
+:::
+
+また、eMotorSolution連携時、かつ、`optimization.yaml` > `ems_shape_builder` > `regenerate_mesh: True`のときはeMotorSolution API経由でメッシュが動的に生成されます（したがって、EMSOptimizerプロジェクトフォルダにメッシュファイルは不要となります）。
+
+### shape_morpher（境界形状最適化）との併用
+`shape_morpher`を設定することで、モータの境界形状最適化を実行することが可能です。  
+このとき、変形したジオメトリファイルはeMotorSolutionにimportされ、そのままメッシュ生成まで自動実行されます。  
+:::info `ems_shape_builder`と`shape_morpher`の併用時の制約
+v0.7.1時点、`ems_shape_builder` > `regenerate_mesh`が`False`（メッシュの再生成を伴わない場合）のみ、`ems_shape_builder`と`shape_morpher`の同時設定が可能です。
 :::
 
 ### Analysis Case Control

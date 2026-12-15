@@ -105,7 +105,7 @@ response_surface:
 特に、`evaluator`にベンチマーク関数を使用した場合は4つすべて無関係のため省略可能です（設定しても無視されます）。
 :::
 :::info `ems_shape_builder`と`shape_morpher`の併用時の制約
-v0.7.1時点、`ems_shape_builder` > `regenerate_mesh`が`False`（メッシュの再生成を伴わない場合）のみ`shape_morpher`と同時設定が可能です。
+v0.7.1時点、`ems_shape_builder` > `regenerate_mesh`が`False`（メッシュの再生成を伴わない場合）のみ`ems_shape_builder`と`shape_morpher`の同時設定が可能です。
 :::
 
 ### 最適化設定
